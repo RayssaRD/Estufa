@@ -12,9 +12,9 @@ class LeituraSerializer(serializers.ModelSerializer):
         model = Leitura
         fields = ['id', 'temperatura', 'umidade', 'data_hora']
     
-    class AlertaSerializer(serializers.ModelSerializer):
-        tipo_display = serializers.CharField(source = 'get_tipo_display', read_only = True)
+class AlertaSerializer(serializers.ModelSerializer):
+    tipo_display = serializers.CharField(source = 'get_tipo_display', read_only = True)
         
-        class Meta:
-            model = Alerta
-            fields = ['id','tipo','mensagem','data_hora', 'lido']
+    class Meta:
+        model = Alerta
+        fields = ['id','tipo','mensagem','data_hora', 'lido']
